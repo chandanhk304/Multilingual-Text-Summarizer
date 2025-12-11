@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Classical Summarizer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f4f7fa',
+                            100: '#e3e9f0',
+                            500: '#3b82f6', 
+                            600: '#2563eb',
+                            800: '#1e40af',
+                            900: '#0f172a', /* Deep Navy */
+                        },
+                        accent: {
+                            500: '#d4af37', /* Gold-ish */
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    backgroundImage: {
+                        'classical-gradient': 'linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)',
+                        'mesh': 'radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern Classical Background */
+        body {
+            background-color: #0f172a; /* Fallback */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(79, 70, 229, 0.1) 0, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .loader {
+            border-top-color: #1e40af;
+            -webkit-animation: spinner 1.5s linear infinite;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        textarea {
+            background-image: linear-gradient(transparent, transparent 31px, #e5e7eb 31px, #e5e7eb 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 min-h-screen font-sans antialiased">
+
+    <div class="max-w-5xl mx-auto px-4 py-16">
+        
+        <!-- Header -->
+        <header class="text-center mb-16 animate-slide-up">
+            <div class="inline-flex items-center justify-center gap-3 mb-6 bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full border border-white/20 text-white shadow-lg">
+                <i class="fa-solid fa-feather-pointed text-xl"></i>
+                <span class="font-serif italic tracking-wide">The Classical Summarizer</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white tracking-tight mb-4 font-serif">
+                Master the Art of <span class="text-sky-300 italic">Brevity</span>
+            </h1>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                Transform extensive documents into elegant, articulate summaries using advanced artificial intelligence.
+            </p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="glass-card rounded-2xl shadow-2xl overflow-hidden animate-fade-in delay-100">
+            
+            <div class="p-8 md:p-12">
+                <form id="form">
+                    
+                    <!-- Input Area -->
+                    <div class="mb-10 relative group">
+                        <label for="text" class="flex items-center gap-3 text-sm font-bold text-brand-900 mb-4 uppercase tracking-widest">
+                            <span class="w-8 h-[1px] bg-brand-900/30"></span> 
+                            Source Text
+                            <span class="w-full h-[1px] bg-brand-900/10"></span>
+                        </label>
+                        <div class="relative">
+                            <textarea id="text" 
+                                class="w-full h-80 p-6 text-lg text-slate-700 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-800 focus:ring-1 focus:ring-brand-800 transition-all resize-none shadow-inner font-serif"
+                                placeholder="Paste your text here..." 
+                                required></textarea>
+                            <i class="fa-solid fa-quote-right absolute top-4 right-6 text-6xl text-slate-100 -z-0 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Controls Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+                        
+                        <!-- Language Select -->
+                        <div class="md:col-span-6">
+                            <label for="language" class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">
+                                Target Language
+                            </label>
+                            <div class="relative">
+                                <select id="language" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-lg appearance-none focus:outline-none focus:border-brand-800 cursor-pointer text-slate-700 font-medium font-serif">
+                                    <option value="en" selected>English</option>
+                                    <option value="es">Spanish (Español)</option>
+                                    <option value="fr">French (Français)</option>
+                                    <option value="de">German (Deutsch)</option>
+                                    <option value="it">Italian (Italiano)</option>
+                                    <option value="pt">Portuguese (Português)</option>
+                                    <option value="ru">Russian (Русский)</option>
+                                    <option value="hi">Hindi (हिंदी)</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="md:col-span-6">
+                            <button type="submit" id="submitBtn" 
+                                class="w-full bg-brand-900 hover:bg-slate-800 text-white font-serif font-bold py-4 px-8 rounded-lg transition-all shadow-xl hover:shadow-2xl flex justify-center items-center gap-4 text-lg border border-slate-700/50">
+                                <span>Analyze & Summarize</span>
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="hidden flex-col items-center justify-center py-20 bg-slate-50/50 border-t border-slate-100">
+                <div class="loader ease-linear rounded-full border-4 border-t-4 border-slate-200 h-12 w-12 mb-6"></div>
+                <h2 class="text-center text-brand-900 text-2xl font-serif font-bold">Crafting Summary...</h2>
+                <p class="text-slate-500 text-sm mt-2 font-light italic">"Brevity is the soul of wit."</p>
+            </div>
+
+            <!-- Output Section -->
+            <div id="output"></div>
+
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-16 text-slate-400/60 text-sm font-light">
+            <p>&copy; 2025 The Classical Summarizer &bull; Designed with Elegance</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+    document.getElementById("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        const loadingDiv = document.getElementById("loading");
+        const outputDiv = document.getElementById("output");
+        const textInput = document.getElementById("text").value;
+        const langInput = document.getElementById("language").value;
+
+        // 1. UI Reset & Loading State
+        outputDiv.innerHTML = "";
+        loadingDiv.classList.remove("hidden");
+        loadingDiv.classList.add("flex");
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-80", "cursor-wait");
+        submitBtn.innerHTML = `<span>Analyzing...</span>`;
+
+        try {
+            // 2. API Call
+            const res = await fetch("/summarize", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ 
+                    text: textInput, 
+                    language: langInput
+                })
+            });
+
+            const data = await res.json();
+            
+            // 3. Render Logic
+            if (data.error) {
+                outputDiv.innerHTML = `
+                    <div class="p-10 bg-red-50/50 border-t border-red-100 animate-fade-in">
+                        <div class="flex items-center gap-4 text-red-800 mb-2">
+                            <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                            <h3 class="font-serif font-bold text-xl">Analysis Failed</h3>
+                        </div>
+                        <p class="text-red-700/80 pl-10">${data.error}</p>
+                    </div>`;
+            } else {
+                outputDiv.innerHTML = `
+                    <div class="border-t border-slate-100 bg-white animate-fade-in">
+                        
+                        <!-- Result Header -->
+                        <div class="p-8 md:p-10 bg-slate-50/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-brand-900 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg font-serif italic text-lg">S</div>
+                                <div>
+                                    <h3 class="text-2xl font-serif font-bold text-brand-900">Executive Summary</h3>
+                                    <p class="text-xs text-slate-400 uppercase tracking-widest mt-1">Generated Analysis</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <span class="px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-slate-200 bg-white text-slate-600">
+                                    ${data.quality} Quality
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Summary Content -->
+                        <div class="px-8 md:px-12 py-8">
+                            <div class="prose prose-lg max-w-none text-slate-700 font-serif leading-loose text-justify first-letter:text-5xl first-letter:font-bold first-letter:text-brand-900 first-letter:mr-3 first-letter:float-left">
+                                ${data.summary}
+                            </div>
+                        </div>
+
+                        <!-- Data & Audio Bar -->
+                        <div class="bg-slate-900 text-white p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            
+                            <!-- Metrics -->
+                            <div class="flex gap-8 justify-center md:justify-start">
+                                <div>
+                                    <div class="text-3xl font-serif font-bold text-sky-400">${(data.semantic_similarity * 100).toFixed(0)}%</div>
+                                    <div class="text-[10px] uppercase tracking-widest opacity-60">Fidelity</div>
+                                </div>
+                                <div class="w-[1px] bg-white/10"></div>
+                                <div>
+                                    <div class="text-3xl font-serif font-bold text-sky-400">${(data.compression_ratio * 100).toFixed(0)}%</div>
+                                    <div class="text-[10px] uppercase tracking-widest opacity-60">Conciseness</div>
+                                </div>
+                            </div>
+
+                            <!-- Audio -->
+                            ${data.audio_path ? `
+                            <div>
+                                <audio controls class="w-full h-10 opacity-90 invert grayscale contrast-200">
+                                    <source src="${data.audio_path}" type="audio/mpeg">
+                                </audio>
+                            </div>` : ''}
+                        </div>
+
+                    </div>
+                `;
+            }
+        } catch (error) {
+            outputDiv.innerHTML = `
+                <div class="p-10 text-center">
+                    <p class="text-slate-400">Connection Interrupted</p>
+                </div>`;
+        } finally {
+            // 4. Restore UI
+            loadingDiv.classList.remove("flex");
+            loadingDiv.classList.add("hidden");
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("opacity-80", "cursor-wait");
+            submitBtn.innerHTML = `<span>Analyze & Summarize</span> <i class="fa-solid fa-arrow-right-long"></i>`;
+        }
+    });
+    </script>
+</body>
+</html>
